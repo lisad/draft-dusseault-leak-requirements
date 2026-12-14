@@ -2,34 +2,54 @@
 
 
 
-WG Working Group                                              Y. N. Here
-Internet-Draft                                    Your Organization Here
+Network Working Group                                       L. Dusseault
+Internet-Draft                                  Data Transfer Initiative
 Intended status: Informational                          14 December 2026
 Expires: 17 June 2027
 
 
-                           TODO - Your title
-                  draft-todo-yourname-protocol-latest
+    Requirements and Use Cases for LEAK - Limit Exposure of API Keys
+                draft-dusseault-leak-requirements-latest
 
 Abstract
 
-   TODO Abstract
+   Web APIs (Application Programming Interfaces) very frequently use
+   "API Keys" as a simple method to tie API requests to accounts or
+   usage limits.  Since API Keys are bearer tokens, a leaked API key can
+   be used for the same access as the legitimate key holder.  API keys
+   that never rotate become increasingly vulnerable to leaks and
+   improper usage over time.  However, because API keys are issued by
+   the API server and no widely interoperable standards exist to rotate
+   API keys at the server's will, clients instead become responsible for
+   rotating API keys or dealing with replacement if an API key leaks.
+   This becomes a job for manual intervention and all the risks that
+   come with non-standard, manual processes.
+
+   This document aims to outline the use cases for API key rotation and
+   also for API key replacement with better mechanisms.  For each use
+   case, we discuss what success looks like.  In many cases, we have a
+   ladder for increasingly meaningful successes.  This should lead to
+   certain behavioral requirements to inform the work on key rotation
+   and key replacement standards, as well as motivating the work in the
+   first place.
 
 About This Document
 
    This note is to be removed before publishing as an RFC.
 
    The latest revision of this draft can be found at
-   https://example.com/LATEST.  Status information for this document may
-   be found at https://datatracker.ietf.org/doc/draft-todo-yourname-
-   protocol/.
+   https://lisad.github.io/draft-dusseault-leak-requirements/draft-
+   dusseault-leak-requirements.html.  Status information for this
+   document may be found at https://datatracker.ietf.org/doc/draft-
+   dusseault-leak-requirements/.
 
-   Discussion of this document takes place on the WG Working Group
-   mailing list (mailto:WG@example.com), which is archived at
-   https://example.com/WG.
+   Discussion of this document takes place on the leak Working Group
+   mailing list (mailto:leak@ietf.org), which is archived at
+   https://mailarchive.ietf.org/arch/browse/leak/.  Subscribe at
+   https://www.ietf.org/mailman/listinfo/leak/.
 
    Source for this draft and an issue tracker can be found at
-   https://github.com/USER/REPO.
+   https://github.com/lisad/draft-dusseault-leak-requirements.
 
 Status of This Memo
 
@@ -74,8 +94,6 @@ Table of Contents
 
 1.  Introduction
 
-   TODO Introduction
-
 2.  Conventions and Definitions
 
    The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
@@ -109,6 +127,6 @@ Acknowledgments
 
 Author's Address
 
-   Your Name Here
-   Your Organization Here
-   Email: your.email@example.com
+   Lisa Dusseault
+   Data Transfer Initiative
+   Email: lisa@rtfm.com
