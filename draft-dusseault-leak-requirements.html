@@ -8,8 +8,11 @@
 <meta content="Lisa Dusseault" name="author">
 <meta content="
        Web APIs (Application Programming Interfaces) very frequently use &quot;API Keys&quot;
-as a simple method to tie API requests to accounts or usage limits.  Since
-API Keys are bearer tokens, a leaked API key can be used for the same access
+as a simple method to tie API requests to accounts or usage limits.  Web API Keys
+are opaque to the client. The client includes the API Key in a request header or other request
+location, and the service uses the API Key to decide what limits to apply as well as for
+possibly any other purposes (logging, billing). 
+       Since API Keys are bearer tokens, a leaked API key can be used for the same access
 as the legitimate key holder.  API keys that never rotate become increasingly
 vulnerable to leaks and improper usage over time.  However, because API keys
 are issued by the API server and no widely interoperable standards exist
@@ -1063,7 +1066,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Dusseault</td>
-<td class="center">Expires 17 June 2027</td>
+<td class="center">Expires 19 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1076,12 +1079,12 @@ svg {
 <dd class="internet-draft">draft-dusseault-leak-requirements-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-14" class="published">14 December 2026</time>
+<time datetime="2026-12-16" class="published">16 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-17">17 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-19">19 June 2027</time></dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
 <div class="author">
@@ -1095,21 +1098,24 @@ svg {
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
 <p id="section-abstract-1">Web APIs (Application Programming Interfaces) very frequently use "API Keys"
-as a simple method to tie API requests to accounts or usage limits.  Since
-API Keys are bearer tokens, a leaked API key can be used for the same access
+as a simple method to tie API requests to accounts or usage limits.  Web API Keys
+are opaque to the client. The client includes the API Key in a request header or other request
+location, and the service uses the API Key to decide what limits to apply as well as for
+possibly any other purposes (logging, billing).<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-2">Since API Keys are bearer tokens, a leaked API key can be used for the same access
 as the legitimate key holder.  API keys that never rotate become increasingly
 vulnerable to leaks and improper usage over time.  However, because API keys
 are issued by the API server and no widely interoperable standards exist
 to rotate API keys at the server's will, clients instead become responsible
 for rotating API keys or dealing with replacement if an API key leaks.  This
 becomes a job for manual intervention and all the risks that come with
-non-standard, manual processes.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
-<p id="section-abstract-2">This document aims to outline the use cases for API key rotation and also
+non-standard, manual processes.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
+<p id="section-abstract-3">This document aims to outline the use cases for API key rotation and also
 for API key replacement with better mechanisms.  For each use case, we
 discuss what success looks like.  In many cases, we have a ladder for increasingly
 meaningful successes. This should lead to certain behavioral requirements to
 inform the work on key rotation and key replacement standards, as well as
-motivating the work in the first place.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
+motivating the work in the first place.<a href="#section-abstract-3" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
       <h2 id="name-about-this-document">
@@ -1146,7 +1152,7 @@ motivating the work in the first place.<a href="#section-abstract-2" class="pilc
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 17 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 19 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1182,19 +1188,67 @@ motivating the work in the first place.<a href="#section-abstract-2" class="pilc
             <p id="section-toc.1-1.2.1" class="keepWithNext"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-conventions-and-definitions" class="internal xref">Conventions and Definitions</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3">
-            <p id="section-toc.1-1.3.1" class="keepWithNext"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
+            <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-patterns-of-use" class="internal xref">Patterns of use</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1">
+                <p id="section-toc.1-1.3.2.1.1" class="keepWithNext"><a href="#section-3.1" class="auto internal xref">3.1</a>.  <a href="#name-the-prototype-to-profit-tra" class="internal xref">The Prototype-to-Profit Trap: shipping minimum viable auth</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2">
+                <p id="section-toc.1-1.3.2.2.1"><a href="#section-3.2" class="auto internal xref">3.2</a>.  <a href="#name-the-minnows-and-whales" class="internal xref">The minnows and whales</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.3">
+                <p id="section-toc.1-1.3.2.3.1"><a href="#section-3.3" class="auto internal xref">3.3</a>.  <a href="#name-the-flood-drill-when-a-leak" class="internal xref">The Flood Drill - when a leak becomes a flood</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.4">
+                <p id="section-toc.1-1.3.2.4.1"><a href="#section-3.4" class="auto internal xref">3.4</a>.  <a href="#name-reducing-support-costs" class="internal xref">Reducing support costs</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.5">
+                <p id="section-toc.1-1.3.2.5.1"><a href="#section-3.5" class="auto internal xref">3.5</a>.  <a href="#name-the-secret-key-agent" class="internal xref">The secret (key) agent</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.6">
+                <p id="section-toc.1-1.3.2.6.1"><a href="#section-3.6" class="auto internal xref">3.6</a>.  <a href="#name-the-non-standard-client-arc" class="internal xref">The non-standard client architecture</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.7">
+                <p id="section-toc.1-1.3.2.7.1"><a href="#section-3.7" class="auto internal xref">3.7</a>.  <a href="#name-the-harm-reduction-approach" class="internal xref">The harm-reduction approach</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.8">
+                <p id="section-toc.1-1.3.2.8.1"><a href="#section-3.8" class="auto internal xref">3.8</a>.  <a href="#name-the-legacy-server-situation" class="internal xref">The legacy server situation</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
-            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
+            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-collected-requirements" class="internal xref">Collected Requirements</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.1">
+                <p id="section-toc.1-1.4.2.1.1"><a href="#section-4.1" class="auto internal xref">4.1</a>.  <a href="#name-interoperable-discovery-of-" class="internal xref">Interoperable Discovery of API key and alternate mechanism support</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.2">
+                <p id="section-toc.1-1.4.2.2.1"><a href="#section-4.2" class="auto internal xref">4.2</a>.  <a href="#name-interoperable-bootstrapping" class="internal xref">Interoperable bootstrapping from API key to better mechanism</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3">
+                <p id="section-toc.1-1.4.2.3.1"><a href="#section-4.3" class="auto internal xref">4.3</a>.  <a href="#name-interoperable-api-key-rotat" class="internal xref">Interoperable API Key Rotation</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
-            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1">
+                <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-attacker-rotation-of-keys" class="internal xref">Attacker rotation of keys</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6">
-            <p id="section-toc.1-1.6.1"><a href="#appendix-A" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
-            <p id="section-toc.1-1.7.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
+            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
+            <p id="section-toc.1-1.8.1"><a href="#appendix-A" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
+            <p id="section-toc.1-1.9.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
 </li>
         </ul>
 </nav>
@@ -1204,7 +1258,68 @@ motivating the work in the first place.<a href="#section-abstract-2" class="pilc
 <section id="section-1">
       <h2 id="name-introduction">
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
-    </h2>
+      </h2>
+<p id="section-1-1">API keys have been around since 2000, with early instances of the pattern
+called "Developer ID" (eBay XML/SOAP API), "license key" (Google SOAP search API) or
+"Developer Token" (Amazon e-commerce API).  The name "API Key" became common
+in 2004-2005 during the Web 2.0 mashup boom.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-2">It may not be useful to try to define whether an API key is identifying
+an account, an application, or is a password or an access token.  API keys have been adopted
+as a common and low-barrier approach to solve rate and access limiting problems.<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-3">Some API keys are extremely broadly exposed.  Advertising and tracking platforms
+ask that API keys or account IDs be included in javascript downloaded by browsers, so that browser
+activity can be tracked against the organization that the key was issued to.  Once
+downloaded by browsers, those "keys" can be learned by anybody.  Misuse
+of these tracking keys may not disadvantage the organization the key was issued to (for
+example, an improperly used ad hosting key may credit the organization with more ad traffic and
+thus more ad revenue than it would properly be due).  Setting these nearly-public keys aside,
+it is clear that other API keys are meant to be secret.  In many cases, API key leaks can
+lead to the key holder being improperly limited or billed, or the API service losing
+revenue opportunities or tracking accuracy.<a href="#section-1-3" class="pilcrow">¶</a></p>
+<p id="section-1-4">Best practice for secret API keys has developed somewhat.  Adding "api_key"
+parameters to URLs is not recommended, as it causes those api_key values to be leaked not only
+to the entity to whom the URL was served, but also any other entity viewing cache logs
+or traffic logs containing URLs.    It's considered better  to include an API key in an Authorization header,
+as described in the documentation for the "Django REST Framework API Key" library among other places.
+It's also considered good practice to use a proper random key generation algorithm,
+to store hashes of keys so they can't be learned even if the provider's DB is breached,
+and to protect all traffic over HTTPS so that the requests with API keys are
+encrypted in transit. These measures do limit API key exposure and are good ideas that are
+unilaterally in the hands of the API developer.<a href="#section-1-4" class="pilcrow">¶</a></p>
+<p id="section-1-5">Rotation would also limit API key exposure but is not as commonly implemented.  Despite
+the well-known costs and risks, static API keys (ones that do not expire) may last a
+surprisingly long time, because rotation may be even more costly.  An informal investigation
+at a meeting found the longest-lived API key still in use on the laptops in the room
+was eight years old.  It's hard for anybody to be certain that a key that's been in
+use for eight years has not leaked despite the issuer's best efforts to not store
+the key, to not send the key over unencrypted transport, and to never include it in
+URLs.  The client must also treat the key with even more care because they don't
+have the option to store only a hash of the key.<a href="#section-1-5" class="pilcrow">¶</a></p>
+<p id="section-1-6">Depending on the use case, security experts may be able to recommend significantly
+better approaches than API keys.  When a solution is needed to authorize access to private resources
+to a third party, OAuth is better than sharing an API key.  When it is desirable to
+exactly identify the client making a request, rather than issue it an API key, it
+would be better for the server to accept mTLS.
+Many of the Web's most important and commonly used APIs are protected with
+these and other secure solutions.  Large companies with cloud services and modern e-commerce APIs, or
+expensive services with corporate budgets, can also afford to (or cannot afford not to)
+deploy better solutions than simple persistent API keys.<a href="#section-1-6" class="pilcrow">¶</a></p>
+<p id="section-1-7">However, API keys continue to dominate over OAuth usage in API surveys (for example, Serbout et al,
+2025, who surveyed 270,564 distinct OpenAPI APIs) and mTLS usage is even lower.
+It's true that calculating by usage levels would be expected to show better
+solutions used at higher rates than counting by service.  Yet counting by service
+allows us to realize the length of the "long tail" of Web APIs: the many APIs
+hosted by small companies and other organizations.
+Those organizations have the libraries and service software packages to be able to use
+OAuth, mTLS or another better solution, but most still use API keys.<a href="#section-1-7" class="pilcrow">¶</a></p>
+<p id="section-1-8">The "LEAK" effort -- Limit Exposure of API Keys -- is intended to address the long-tail
+of continuing static API key usage.
+This requirements document aims first to identify and explain some of the gaps
+and coordination problems that are impediments to adopting better security than API keys.
+We also examine some features that would allow API keys to be used in
+better ways.<a href="#section-1-8" class="pilcrow">¶</a></p>
+<p id="section-1-9">Serbout: Muñoz Hurtado, D. C., Serbout, S., &amp; Pautasso, C. (2025). Mining Security Documentation Practices in OpenAPI Descriptions. In 2025 IEEE 22nd International Conference on Software Architecture (ICSA) (pp. 119–130). IEEE.<a href="#section-1-9" class="pilcrow">¶</a></p>
+<p id="section-1-10">Demir, N., Vekaria, Y., Smaragdakis, G., &amp; Durumeric, Z. (2026). Keys on Doormats: Exposed API Credentials on the Web. In Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security (CCS '26) (pp. 1–14). ACM<a href="#section-1-10" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="conventions-and-definitions">
@@ -1216,28 +1331,304 @@ motivating the work in the first place.<a href="#section-abstract-2" class="pilc
 "<span class="bcp14">MAY</span>", and "<span class="bcp14">OPTIONAL</span>" in this document are to be interpreted as
 described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they
 appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶</a></p>
+<p id="section-2-2">API key - any informally issued token or secret that serves as a bearer token.<a href="#section-2-2" class="pilcrow">¶</a></p>
+<p id="section-2-3">Service - the issuer of an API key, and the party that uses that API key to decide
+how to allow requests that consume resources or need access.<a href="#section-2-3" class="pilcrow">¶</a></p>
+<p id="section-2-4">Client - the holder of the API key, the party that provides the API key when
+requesting resources or services.<a href="#section-2-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="patterns-of-use">
+<section id="section-3">
+      <h2 id="name-patterns-of-use">
+<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-patterns-of-use" class="section-name selfRef">Patterns of use</a>
+      </h2>
+<p id="section-3-1">These patterns of use are generalized use cases.  A client or service may meet more than one
+pattern at the same time.<a href="#section-3-1" class="pilcrow">¶</a></p>
+<div id="the-prototype-to-profit-trap-shipping-minimum-viable-auth">
+<section id="section-3.1">
+        <h3 id="name-the-prototype-to-profit-tra">
+<a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-the-prototype-to-profit-tra" class="section-name selfRef">The Prototype-to-Profit Trap: shipping minimum viable auth</a>
+        </h3>
+<p id="section-3.1-1">Small organizations just trying to build something can add simple API keys to a service
+in a day.  They may do this before finding "market fit" for an idea or before even
+charging for a service.  Getting beta customers to sign up for an account and use an API
+key allows the innovator to track what API calls are being used, at what volume, by
+which accounts, with minimal friction for the clients.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
+<p id="section-3.1-2">As the service becomes more popular, there's never a good time to stop using API keys.<a href="#section-3.1-2" class="pilcrow">¶</a></p>
+<p id="section-3.1-3">What is needed for this company to adopt better API security is a system that allows them to offer better
+solutions alongside API keys, without incurring a large cost in communications and migration.
+With present technologies, a company that decided to start moving its customer base from
+static API keys to mTLS would have to deploy mTLS capability, then begin a long
+communication and migration assistance project.  Customers need to have explained to them
+why they need to move from API keys to another system, how to get a certificate, how to
+share that certificate, and what the transition looks like in the middle (the client
+is probably hoping that the API keys continue to work while they're testing out the
+mTLS approach).<a href="#section-3.1-3" class="pilcrow">¶</a></p>
+<p id="section-3.1-4">Some companies decide to deploy a whole new API with better security at the same time
+(commonly called the "second system" approach).  The service may inform customers of the need to
+use a better security architecture when the customer starts to use the new API.  This
+migration may be painful and take years.  Technically it's not necessary to tie a new security mechanism
+to a full new API so it's not clear why companies decide to do this. It may be an
+economy of options and communications, supporting fewer combinations of
+features, and communicating one important upgrade opportunity rather than have to run multiple
+communication campaigns.<a href="#section-3.1-4" class="pilcrow">¶</a></p>
+<p id="section-3.1-5">The ability for clients to interoperably discover how to access an API most securely would improve
+this situation.  It would make it more clear that there's a security upgrade path
+in place as soon as it is deployed.  Rather than tying new security mechanisms to a new API or
+to a years-long migration effort,
+services would be able to iteratively add better security mechanisms and offer them to the
+customers ready to adopt those mechanisms.  Rather than wait
+for a migration communications plan, clients could discover the better security mechanisms
+were available and choose to use them.<a href="#section-3.1-5" class="pilcrow">¶</a></p>
+<p id="section-3.1-6">The features that would help a service company in this pattern:<a href="#section-3.1-6" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.1-7">
+<li id="section-3.1-7.1">
+            <p id="section-3.1-7.1.1">An interoperable discovery mechanism that allows the service to offer both API keys and mTLS,
+and clients can check the discovery mechanism and learn about the better option any time,
+rather than have to learn through a communication campaign.<a href="#section-3.1-7.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-3.1-7.2">
+            <p id="section-3.1-7.2.1">An interoperable mechanism to bootstrap from API keys to mTLS, so that
+clients can take advantage of the better option through automated approaches rather than
+manual Web pages.<a href="#section-3.1-7.2.1" class="pilcrow">¶</a></p>
+</li>
+        </ol>
+<p id="section-3.1-8">What success looks like for a growing company is being able to add support for discovery
+and better security options at any time.  Even the first company to adopt these features
+may benefit by having the upgrade path with useful iterative steps clearly laid out in a standard,
+rather than have to think through from first principles how to start the project.
+It would be very successful indeed if the interoperable discovery and bootstrapping
+mechanisms were widespread enough that the company's clients already have tooling in
+place to scan options and upgrade approaches without having to work through support or
+manual Web pages.<a href="#section-3.1-8" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="the-minnows-and-whales">
+<section id="section-3.2">
+        <h3 id="name-the-minnows-and-whales">
+<a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-the-minnows-and-whales" class="section-name selfRef">The minnows and whales</a>
+        </h3>
+<p id="section-3.2-1">As one example, let's take a commercial API service with multiple usage/pricing tiers
+and multiple security frameworks including API keys as well as OAuth.
+Customers who are on the "free" tier and don't use the API very much may never reach their
+API usage limits.  They may not care very much
+about the security of their account access, and care more about how easy it is to set up,
+so they tend to use API keys.
+Customers who use the service a great deal and pay accordingly risk more if their account
+is used improperly.  Extra spend from a leaked key may be hard to track and so this profile
+of customer tends to use the OAuth system.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.2-2">The problem for the company handling customers of both profiles is that customer needs
+shift over time and can shift quickly.  A customer who begins with the free tier for a prototype
+can then decide to deploy and quickly scale usage, spend and risk exposure.  Having to talk
+that customer through a process of migrating from API keys to a better solution is a support
+cost that the service would like to reduce, and a learning process that takes time and resources
+the customer would rather not spend.   The customer could also decide to level up at a time
+that's unpredictable to the service: when anticipating and preparing for usage growth,
+in the middle of a growth surge when they have the least time to spend with service support,
+or after growth has stabilized.<a href="#section-3.2-2" class="pilcrow">¶</a></p>
+<p id="section-3.2-3">The features that would help a service company with customers of different size and risk levels:<a href="#section-3.2-3" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.2-4">
+<li id="section-3.2-4.1">
+            <p id="section-3.2-4.1.1">An interoperable discovery mechanism that allows the service to offer both API keys and OAuth,
+so that clients ready to shift to OAuth can find out the options.<a href="#section-3.2-4.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-3.2-4.2">
+            <p id="section-3.2-4.2.1">An interoperable mechanism to bootstrap from API keys to OAuth, so that client software
+can do this bootstrapping rather than read Web pages and work with support.<a href="#section-3.2-4.2.1" class="pilcrow">¶</a></p>
+</li>
+        </ol>
+<p id="section-3.2-5">API services also typically handle customers with different industry compliance requirements
+or different security posture maturity.  The case where some customers prefer
+the low-effort solution (API Keys) and other clients prefer the high security option is
+analogous to the above situation, and client needs can shift quickly.  Picture the client that
+suddenly needs SOC 2 approval to sell to a big account and promise they'll have it next
+month in time to close the deal. Suddenly that client is in a rush to follow better API usage
+practices that their auditor will be able to review and confirm, and in the middle of a dozen other
+changes at the same time, and will be calling the service support folks urgently if transitioning
+from API keys is not easy and obvious.<a href="#section-3.2-5" class="pilcrow">¶</a></p>
+<p id="section-3.2-6">What success looks like for this company is being able to offer a set of interoperable
+choices that let the customer decide when to move along the ladder to better options.
+If support becomes widespread and customers are supported by libraries and proxies that
+help manage API keys and credentials, then having customers move to better solutions
+becomes even easier.  Like the "prototype-to-profit" situation, the service company can
+reduce support costs while handling both minnows and whales.<a href="#section-3.2-6" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="the-flood-drill-when-a-leak-becomes-a-flood">
+<section id="section-3.3">
+        <h3 id="name-the-flood-drill-when-a-leak">
+<a href="#section-3.3" class="section-number selfRef">3.3. </a><a href="#name-the-flood-drill-when-a-leak" class="section-name selfRef">The Flood Drill - when a leak becomes a flood</a>
+        </h3>
+<p id="section-3.3-1">This is an API client pattern that showcases more directly than the above patterns that
+there is client need for the same features that services need.<a href="#section-3.3-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.3-2.1">
+            <p id="section-3.3-2.1.1">TODO: Expand on what happens when an API key is used in more than one place, and the
+client discovers that it has leaked.<a href="#section-3.3-2.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.3-2.2">
+            <p id="section-3.3-2.2.1">TODO: make sure to explain how much it helps to support multiple API keys.  one service can
+be deployed with a new key without breaking the old service.<a href="#section-3.3-2.2.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+<div id="reducing-support-costs">
+<section id="section-3.4">
+        <h3 id="name-reducing-support-costs">
+<a href="#section-3.4" class="section-number selfRef">3.4. </a><a href="#name-reducing-support-costs" class="section-name selfRef">Reducing support costs</a>
+        </h3>
+<p id="section-3.4-1">A company hosting a service wishes to reduce its support costs, and it supports both
+API keys and other better mechanisms.  Explain how discovery, key rotation and upgrade
+paths help this company.<a href="#section-3.4-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="the-secret-key-agent">
+<section id="section-3.5">
+        <h3 id="name-the-secret-key-agent">
+<a href="#section-3.5" class="section-number selfRef">3.5. </a><a href="#name-the-secret-key-agent" class="section-name selfRef">The secret (key) agent</a>
+        </h3>
+<p id="section-3.5-1">TODO Rather than give passwords to agents, API keys.  Why?  And how can they rotate?<a href="#section-3.5-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="the-non-standard-client-architecture">
+<section id="section-3.6">
+        <h3 id="name-the-non-standard-client-arc">
+<a href="#section-3.6" class="section-number selfRef">3.6. </a><a href="#name-the-non-standard-client-arc" class="section-name selfRef">The non-standard client architecture</a>
+        </h3>
+<p id="section-3.6-1">TODO Some situations nearly force API keys.  The client is using a 3rd party service but needs
+to give that 3rd party service long-term access?   Is this legit?<a href="#section-3.6-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="the-harm-reduction-approach">
+<section id="section-3.7">
+        <h3 id="name-the-harm-reduction-approach">
+<a href="#section-3.7" class="section-number selfRef">3.7. </a><a href="#name-the-harm-reduction-approach" class="section-name selfRef">The harm-reduction approach</a>
+        </h3>
+<p id="section-3.7-1">It's a vivid example but an appropriate one: harm-reduction among needle users, when
+they're not going to stop using needles, involves giving them free clean needles.
+It may seem distasteful to those who prefer abstinence, but is accepted as a way of
+protecting people from some of the worst costs of their own behavior as well as
+reducing service-provider (healthcare) expenses.<a href="#section-3.7-1" class="pilcrow">¶</a></p>
+<p id="section-3.7-2">The analogy can be directly extended: allowing a low-cost interoperable way to exchange
+API keys could reduce harm.<a href="#section-3.7-2" class="pilcrow">¶</a></p>
+<p id="section-3.7-3">The features that would help:<a href="#section-3.7-3" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.7-4">
+<li id="section-3.7-4.1">
+            <p id="section-3.7-4.1.1">An interoperable discovery mechanism to find out if API keys are supported and if so,
+is rotation of API keys also supported.<a href="#section-3.7-4.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-3.7-4.2">
+            <p id="section-3.7-4.2.1">An interoperable protocol to acquire a new API key and retire an old one.<a href="#section-3.7-4.2.1" class="pilcrow">¶</a></p>
+</li>
+        </ol>
+<p id="section-3.7-5">The solutions must be simple enough that even parties that depend heavily on API keys
+and are not ready to migrate off them can at least add rotation of API keys.  Some
+constraints here:<a href="#section-3.7-5" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.7-6.1">
+            <p id="section-3.7-6.1.1">In case the client can add key rotation to an automation service (such as GitHub Action),
+rotating the API key should not require authenticating as an account holder, but simply
+providing the old API key.<a href="#section-3.7-6.1.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-3.7-7">Success would look like a company offering an API being able to offer key rotation
+without losing any customers.  It would be a great success if key rotation were built
+into client tools (3rd-party cybersecurity tools like key stores
+and firewall proxies) and by installing one of these tools the client automatically
+gains key rotation without having to change any habits.<a href="#section-3.7-7" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="the-legacy-server-situation">
+<section id="section-3.8">
+        <h3 id="name-the-legacy-server-situation">
+<a href="#section-3.8" class="section-number selfRef">3.8. </a><a href="#name-the-legacy-server-situation" class="section-name selfRef">The legacy server situation</a>
+        </h3>
+<p id="section-3.8-1">TODO The service doesn't want to touch the legacy server code... standing up an in-house
+intermediary/proxy should be possible<a href="#section-3.8-1" class="pilcrow">¶</a></p>
+<p id="section-3.8-2">should also be possible to provide libraries or proxies that do this in a broadly
+interoperable fashion<a href="#section-3.8-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="collected-requirements">
+<section id="section-4">
+      <h2 id="name-collected-requirements">
+<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-collected-requirements" class="section-name selfRef">Collected Requirements</a>
+      </h2>
+<div id="interoperable-discovery-of-api-key-and-alternate-mechanism-support">
+<section id="section-4.1">
+        <h3 id="name-interoperable-discovery-of-">
+<a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-interoperable-discovery-of-" class="section-name selfRef">Interoperable Discovery of API key and alternate mechanism support</a>
+        </h3>
+<p id="section-4.1-1">TODO Reference the patterns that need this<a href="#section-4.1-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="interoperable-bootstrapping-from-api-key-to-better-mechanism">
+<section id="section-4.2">
+        <h3 id="name-interoperable-bootstrapping">
+<a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-interoperable-bootstrapping" class="section-name selfRef">Interoperable bootstrapping from API key to better mechanism</a>
+        </h3>
+<p id="section-4.2-1">TODO Reference the patterns that need this<a href="#section-4.2-1" class="pilcrow">¶</a></p>
+<p id="section-4.2-2">Explain both the OAuth bootstrap requirements and the mTLS bootstrap requirements probably<a href="#section-4.2-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="interoperable-api-key-rotation">
+<section id="section-4.3">
+        <h3 id="name-interoperable-api-key-rotat">
+<a href="#section-4.3" class="section-number selfRef">4.3. </a><a href="#name-interoperable-api-key-rotat" class="section-name selfRef">Interoperable API Key Rotation</a>
+        </h3>
+<p id="section-4.3-1">TODO Reference the patterns that need this<a href="#section-4.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
 </section>
 </div>
 <div id="security">
-<section id="section-3">
+<section id="section-5">
       <h2 id="name-security-considerations">
-<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
+<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
       </h2>
-<p id="section-3-1">TODO Security<a href="#section-3-1" class="pilcrow">¶</a></p>
+<div id="attacker-rotation-of-keys">
+<section id="section-5.1">
+        <h3 id="name-attacker-rotation-of-keys">
+<a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-attacker-rotation-of-keys" class="section-name selfRef">Attacker rotation of keys</a>
+        </h3>
+<p id="section-5.1-1">Astute readers may have noticed that a requirement to rotate keys without authenticating an
+account holder (e.g. in the Harm Reduction section)
+allows any attacker knowing the key to rotate it and the legitimate key holder
+does not learn what the replacement key is.  This choice is intentional.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
+<p id="section-5.1-2">Case 1a:  The attacker decides to rotate the key, and the rotation service automatically (whether
+immediately, or after a transition period) invalidates the older key.  The useful outcome here
+is that the legitimate key holder finds their systems stop working rather than continue working
+with an active attacker holding the key.  The legitimate key holder will have to follow key
+recovery procedures (e.g. Web forms with )<a href="#section-5.1-2" class="pilcrow">¶</a></p>
+<p id="section-5.1-3">Case 1b: The attacker decides to get a replacement key, and the rotation service does not
+automatically invalidate the older key.  The rotation service should be recommended to both
+provide key listing endpoints and send email notification to the real account holder that a
+new key has been provisioned.<a href="#section-5.1-3" class="pilcrow">¶</a></p>
+<p id="section-5.1-4">Case 2: The attacker just uses the leaked key and does not replace or rotate it.  The outcome
+here is no worse than before key rotation was introduced.<a href="#section-5.1-4" class="pilcrow">¶</a></p>
+<p id="section-5.1-5">Drafts and protocol proposals offering key-bearer key rotation or key rotation will have to make the
+appropriate recommendations to ensure that the new key is visible to the legitimate key holder,
+such that key rotation is an improvement to overall security posture even when a key is leaked.<a href="#section-5.1-5" class="pilcrow">¶</a></p>
+</section>
+</div>
 </section>
 </div>
 <div id="iana">
-<section id="section-4">
+<section id="section-6">
       <h2 id="name-iana-considerations">
-<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
+<a href="#section-6" class="section-number selfRef">6. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
       </h2>
-<p id="section-4-1">This document has no IANA actions.<a href="#section-4-1" class="pilcrow">¶</a></p>
+<p id="section-6-1">This document has no IANA actions.<a href="#section-6-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-normative-references">
-<section id="section-5">
+<section id="section-7">
       <h2 id="name-normative-references">
-<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
       </h2>
 <dl class="references">
 <dt id="RFC2119">[RFC2119]</dt>
