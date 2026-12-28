@@ -1222,23 +1222,21 @@ LEAK (Limit Exposure of API Keys) IETF mailing list (leak@ietf.org).<a href="#se
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3">
                 <p id="section-toc.1-1.4.2.3.1"><a href="#section-4.3" class="auto internal xref">4.3</a>.  <a href="#name-the-flood-drill" class="internal xref">The Flood Drill</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3.2.1">
-                    <p id="section-toc.1-1.4.2.3.2.1.1"><a href="#section-4.3.1" class="auto internal xref">4.3.1</a>.  <a href="#name-the-credential-broker" class="internal xref">The Credential Broker</a></p>
-</li>
-                </ul>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.4">
-                <p id="section-toc.1-1.4.2.4.1"><a href="#section-4.4" class="auto internal xref">4.4</a>.  <a href="#name-the-secret-key-agent" class="internal xref">The Secret (Key) Agent</a></p>
+                <p id="section-toc.1-1.4.2.4.1"><a href="#section-4.4" class="auto internal xref">4.4</a>.  <a href="#name-the-credential-broker" class="internal xref">The Credential Broker</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.5">
-                <p id="section-toc.1-1.4.2.5.1"><a href="#section-4.5" class="auto internal xref">4.5</a>.  <a href="#name-the-external-service" class="internal xref">The External Service</a></p>
+                <p id="section-toc.1-1.4.2.5.1"><a href="#section-4.5" class="auto internal xref">4.5</a>.  <a href="#name-the-secret-key-agent" class="internal xref">The Secret (Key) Agent</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.6">
-                <p id="section-toc.1-1.4.2.6.1"><a href="#section-4.6" class="auto internal xref">4.6</a>.  <a href="#name-the-legacy-server-situation" class="internal xref">The Legacy Server Situation</a></p>
+                <p id="section-toc.1-1.4.2.6.1"><a href="#section-4.6" class="auto internal xref">4.6</a>.  <a href="#name-the-external-service" class="internal xref">The External Service</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.7">
-                <p id="section-toc.1-1.4.2.7.1"><a href="#section-4.7" class="auto internal xref">4.7</a>.  <a href="#name-the-compliance-crush" class="internal xref">The Compliance Crush</a></p>
+                <p id="section-toc.1-1.4.2.7.1"><a href="#section-4.7" class="auto internal xref">4.7</a>.  <a href="#name-the-legacy-server-situation" class="internal xref">The Legacy Server Situation</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.8">
+                <p id="section-toc.1-1.4.2.8.1"><a href="#section-4.8" class="auto internal xref">4.8</a>.  <a href="#name-the-compliance-crush" class="internal xref">The Compliance Crush</a></p>
 </li>
             </ul>
 </li>
@@ -1258,12 +1256,14 @@ LEAK (Limit Exposure of API Keys) IETF mailing list (leak@ietf.org).<a href="#se
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2">
                 <p id="section-toc.1-1.5.2.2.1"><a href="#section-5.2" class="auto internal xref">5.2</a>.  <a href="#name-harm-reduction-requirements" class="internal xref">Harm Reduction Requirements</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2.2.1">
+                    <p id="section-toc.1-1.5.2.2.2.1.1"><a href="#section-5.2.1" class="auto internal xref">5.2.1</a>.  <a href="#name-interoperable-api-key-rotat" class="internal xref">Interoperable API Key Rotation</a></p>
 </li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.3">
-                <p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3" class="auto internal xref">5.3</a>.  <a href="#name-interoperable-api-key-rotat" class="internal xref">Interoperable API Key Rotation</a></p>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2.2.2">
+                    <p id="section-toc.1-1.5.2.2.2.2.1"><a href="#section-5.2.2" class="auto internal xref">5.2.2</a>.  <a href="#name-key-duplication" class="internal xref">Key Duplication</a></p>
 </li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.4">
-                <p id="section-toc.1-1.5.2.4.1"><a href="#section-5.4" class="auto internal xref">5.4</a>.  <a href="#name-key-duplication" class="internal xref">Key Duplication</a></p>
+                </ul>
 </li>
             </ul>
 </li>
@@ -1721,12 +1721,14 @@ would also reduce the severity of many kinds of data breaches.  A breach of a
 request log with unredacted request headers may have privacy consequences,
 but at least if OAuth/DPop or mTLS were used with those requests no API keys
 need to be rotated as a result.<a href="#section-4.3-10" class="pilcrow">¶</a></p>
+</section>
+</div>
 <div id="the-credential-broker">
-<section id="section-4.3.1">
-          <h4 id="name-the-credential-broker">
-<a href="#section-4.3.1" class="section-number selfRef">4.3.1. </a><a href="#name-the-credential-broker" class="section-name selfRef">The Credential Broker</a>
-          </h4>
-<p id="section-4.3.1-1">Credential-injecting egress proxies, a.k.a. client-side credential brokers,
+<section id="section-4.4">
+        <h3 id="name-the-credential-broker">
+<a href="#section-4.4" class="section-number selfRef">4.4. </a><a href="#name-the-credential-broker" class="section-name selfRef">The Credential Broker</a>
+        </h3>
+<p id="section-4.4-1">Credential-injecting egress proxies, a.k.a. client-side credential brokers,
 may be used to protect client software and AI agents from leaking their API keys.
 The proxy uses the service-issued API keys and issues fresh "proxy-issued"
 API keys to the client.  It then limits use of proxy-issued API keys to only the appropriate
@@ -1738,166 +1740,164 @@ spend with API keys to expensive services is of greater importance than end-to-e
 security, clients can be configured to use the proxy as if it were the end-service,
 and the proxy can use encryption and good key practices when it acts as a client.
 Proxies can provide other auditing, debugging and security benefits with advanced logging,
-imposing internal usage limits, and notifying staff about unusual events.<a href="#section-4.3.1-1" class="pilcrow">¶</a></p>
-<p id="section-4.3.1-2">Two of the risks for setting up and operating credential brokers are concentrated
+imposing internal usage limits, and notifying staff about unusual events.<a href="#section-4.4-1" class="pilcrow">¶</a></p>
+<p id="section-4.4-2">Two of the risks for setting up and operating credential brokers are concentrated
 exposure and provisioning.   Concentrated exposure is a risk because the credential broker
 holds enough keys to be a particularly attractive target.  Provisioning is a risk
 because when a key is initially provided to the proxy by staff pasting it in,
-there's no knowing where else that key might be saved or copied to before or after.<a href="#section-4.3.1-2" class="pilcrow">¶</a></p>
-<p id="section-4.3.1-3">The features that would help credential brokers reduce these risks<a href="#section-4.3.1-3" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-4.3.1-4">
-<li id="section-4.3.1-4.1">
-              <p id="section-4.3.1-4.1.1">A standard way to provide API keys when those are used<a href="#section-4.3.1-4.1.1" class="pilcrow">¶</a></p>
+there's no knowing where else that key might be saved or copied to before or after.<a href="#section-4.4-2" class="pilcrow">¶</a></p>
+<p id="section-4.4-3">The features that would help credential brokers reduce these risks<a href="#section-4.4-3" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-4.4-4">
+<li id="section-4.4-4.1">
+            <p id="section-4.4-4.1.1">A standard way to provide API keys when those are used<a href="#section-4.4-4.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li id="section-4.3.1-4.2">
-              <p id="section-4.3.1-4.2.1">An interoperable discovery mechanism to find out if API services it proxies
-can rotate keys.<a href="#section-4.3.1-4.2.1" class="pilcrow">¶</a></p>
+          <li id="section-4.4-4.2">
+            <p id="section-4.4-4.2.1">An interoperable discovery mechanism to find out if API services it proxies
+can rotate keys.<a href="#section-4.4-4.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li id="section-4.3.1-4.3">
-              <p id="section-4.3.1-4.3.1">An interoperable protocol to acquire a new API key and retire an old one.<a href="#section-4.3.1-4.3.1" class="pilcrow">¶</a></p>
+          <li id="section-4.4-4.3">
+            <p id="section-4.4-4.3.1">An interoperable protocol to acquire a new API key and retire an old one.<a href="#section-4.4-4.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li id="section-4.3.1-4.4">
-              <p id="section-4.3.1-4.4.1">An interoperable discovery mechanism to find out if a service supports
-bootstrap to better credentials<a href="#section-4.3.1-4.4.1" class="pilcrow">¶</a></p>
+          <li id="section-4.4-4.4">
+            <p id="section-4.4-4.4.1">An interoperable discovery mechanism to find out if a service supports
+bootstrap to better credentials<a href="#section-4.4-4.4.1" class="pilcrow">¶</a></p>
 </li>
-            <li id="section-4.3.1-4.5">
-              <p id="section-4.3.1-4.5.1">An interoperable way to bootstrap from an API key to better credentials<a href="#section-4.3.1-4.5.1" class="pilcrow">¶</a></p>
+          <li id="section-4.4-4.5">
+            <p id="section-4.4-4.5.1">An interoperable way to bootstrap from an API key to better credentials<a href="#section-4.4-4.5.1" class="pilcrow">¶</a></p>
 </li>
-          </ol>
-<p id="section-4.3.1-5">Success for credential brokers looks like reducing
+        </ol>
+<p id="section-4.4-5">Success for credential brokers looks like reducing
 some of the risks or costs they incur, without breaking their basic approach.
 The concentrated exposure risk is reduced via frequent rotation, because even
 an exposed key will soon be rotated and illicit usage of it will be stopped.
 The provisioning risk is reduced for any rotatable key, because the credential
 proxy is able to rotate a new key immediately to make sure it is "clean" and
-can't be used by any other parties.<a href="#section-4.3.1-5" class="pilcrow">¶</a></p>
-<p id="section-4.3.1-6">While naive clients can be configured to connect to the appropriate proxy
+can't be used by any other parties.<a href="#section-4.4-5" class="pilcrow">¶</a></p>
+<p id="section-4.4-6">While naive clients can be configured to connect to the appropriate proxy
 rather than directly to the API service and work without change (they can even
 continue to send an obsolete API key if the connection is secure), more
 sophisticated clients can continue to use API keys with the credential broker as well.
 A sophisticated client that is able to rotate keys can rotate its broker-issued
-keys, for whatever that is worth, if the broker supports a key rotation standard.<a href="#section-4.3.1-6" class="pilcrow">¶</a></p>
-<p id="section-4.3.1-7">A credential broker is also in a good position to swap API keys for asymmetric
+keys, for whatever that is worth, if the broker supports a key rotation standard.<a href="#section-4.4-6" class="pilcrow">¶</a></p>
+<p id="section-4.4-7">A credential broker is also in a good position to swap API keys for asymmetric
 keys or credentials.  The credential broker again serves its purpose of centralizing
 and monitoring important credentials, in this case aquiring certificates and saving
 private keys centrally rather than have every product, client, script and micro-service
-in the organization figure out how to do this.<a href="#section-4.3.1-7" class="pilcrow">¶</a></p>
-<p id="section-4.3.1-8">Success in this scenario means that the company running credential brokers for
+in the organization figure out how to do this.<a href="#section-4.4-7" class="pilcrow">¶</a></p>
+<p id="section-4.4-8">Success in this scenario means that the company running credential brokers for
 its most expensive APIs can make sure that API keys are used well and replaced
 with better credentials when possible, simply by running well-tested and interoperable
 proxy software that may be available (as it is today) off-the-shelf.  Providers
 of that software will be able to support more APIs and more automation for
-operators of their proxies.<a href="#section-4.3.1-8" class="pilcrow">¶</a></p>
-</section>
-</div>
+operators of their proxies.<a href="#section-4.4-8" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="the-secret-key-agent">
-<section id="section-4.4">
+<section id="section-4.5">
         <h3 id="name-the-secret-key-agent">
-<a href="#section-4.4" class="section-number selfRef">4.4. </a><a href="#name-the-secret-key-agent" class="section-name selfRef">The Secret (Key) Agent</a>
+<a href="#section-4.5" class="section-number selfRef">4.5. </a><a href="#name-the-secret-key-agent" class="section-name selfRef">The Secret (Key) Agent</a>
         </h3>
-<p id="section-4.4-1">AI agents have been mentioned above: credential brokers are already used to
+<p id="section-4.5-1">AI agents have been mentioned above: credential brokers are already used to
 protect AI agents from API key leaks and/or from overuse of expensive APIs.  AI
 is putting new stress on API key security, because of the cost of APIs used by
 prolific agents, because of the risk of AI itself leaking keys,
 and because end-users frequently find
-API keys a reasonably usable way of giving access to an AI tool or agent.<a href="#section-4.4-1" class="pilcrow">¶</a></p>
-<p id="section-4.4-2">It does seem reasonable, however, to build API key management and secure storage
+API keys a reasonably usable way of giving access to an AI tool or agent.<a href="#section-4.5-1" class="pilcrow">¶</a></p>
+<p id="section-4.5-2">It does seem reasonable, however, to build API key management and secure storage
 management into the harnesses that manage and limit damage of AI usage (especially
 as many organizations and users will not run a credential broker).
 With a harness, the key need not be visible to the AI - when the AI attempts to
 access disk storage where a key is stored, the harness prevents it.  When the AI
 attempts to access an API, the harness adds the API key before actually making the
-network request.<a href="#section-4.4-2" class="pilcrow">¶</a></p>
-<p id="section-4.4-3">Features that would help harnesses manage API keys even better:<a href="#section-4.4-3" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-4.4-4">
-<li id="section-4.4-4.1">
-            <p id="section-4.4-4.1.1">An interoperable discovery mechanism to find out if the API service can rotate
-keys.<a href="#section-4.4-4.1.1" class="pilcrow">¶</a></p>
+network request.<a href="#section-4.5-2" class="pilcrow">¶</a></p>
+<p id="section-4.5-3">Features that would help harnesses manage API keys even better:<a href="#section-4.5-3" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-4.5-4">
+<li id="section-4.5-4.1">
+            <p id="section-4.5-4.1.1">An interoperable discovery mechanism to find out if the API service can rotate
+keys.<a href="#section-4.5-4.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-4.4-4.2">
-            <p id="section-4.4-4.2.1">An interoperable protocol to acquire a new API key and retire an old one.<a href="#section-4.4-4.2.1" class="pilcrow">¶</a></p>
+          <li id="section-4.5-4.2">
+            <p id="section-4.5-4.2.1">An interoperable protocol to acquire a new API key and retire an old one.<a href="#section-4.5-4.2.1" class="pilcrow">¶</a></p>
 </li>
         </ol>
-<p id="section-4.4-5">As long as harnesses are doing API key management, they might
+<p id="section-4.5-5">As long as harnesses are doing API key management, they might
 easily also support API key rotation or bootstrapping to more secure mechanisms.  Because
 a user might try to use any random or new API with an AI tool or agent, discovery is especially
 critical.  Rotation also means that even if the user enters the API key directly into
 the AI tool or agent, the harness can replace that key with a new one that the AI tool
-has never seen.<a href="#section-4.4-5" class="pilcrow">¶</a></p>
+has never seen.<a href="#section-4.5-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="the-external-service">
-<section id="section-4.5">
+<section id="section-4.6">
         <h3 id="name-the-external-service">
-<a href="#section-4.5" class="section-number selfRef">4.5. </a><a href="#name-the-external-service" class="section-name selfRef">The External Service</a>
+<a href="#section-4.6" class="section-number selfRef">4.6. </a><a href="#name-the-external-service" class="section-name selfRef">The External Service</a>
         </h3>
-<p id="section-4.5-1">A client of an API service is offered a companion service product: an automation
+<p id="section-4.6-1">A client of an API service is offered a companion service product: an automation
 platform, a CRM integration, a business intelligence or monitoring tool. The companion
 service, run by a third party in a SaaS model, needs to call the service API on the
 client's behalf, unattended, for months. The API customer pastes a key into the
-third-party service's settings page.<a href="#section-4.5-1" class="pilcrow">¶</a></p>
-<p id="section-4.5-2">Although in principle OAuth is the better answer to delegated access like this,
+third-party service's settings page.<a href="#section-4.6-1" class="pilcrow">¶</a></p>
+<p id="section-4.6-2">Although in principle OAuth is the better answer to delegated access like this,
 it only works if the API service has committed to OAuth support.  Also, in practice
 this only works if the third-party SaaS platform has been able to register with the
 API service and get a client_id etc.  Although useful work is being done to help
 that kind of provisioning challenge, the "long tail" of smaller APIs and/or smaller
-third-party services will continue to use API keys for this purpose.<a href="#section-4.5-2" class="pilcrow">¶</a></p>
-<p id="section-4.5-3">Other patterns exist with the same ultimate shape:  clients that can't handle an
+third-party services will continue to use API keys for this purpose.<a href="#section-4.6-2" class="pilcrow">¶</a></p>
+<p id="section-4.6-3">Other patterns exist with the same ultimate shape:  clients that can't handle an
 OAuth flow, as when no redirect-URL may be hosted (IoT devices, spreadsheet plugins,
 cron jobs, no-code tools), assuming the API service does not support device grants
-<span>[<a href="#RFC8628" class="cite xref">RFC8628</a>]</span> or when device grants are inappropriate.<a href="#section-4.5-3" class="pilcrow">¶</a></p>
-<p id="section-4.5-4">As long as situations like this exist, they can be marginally improved by:<a href="#section-4.5-4" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-4.5-5">
-<li id="section-4.5-5.1">
-            <p id="section-4.5-5.1.1">The third-party service is able to use a discovery mechanism to see if it
+<span>[<a href="#RFC8628" class="cite xref">RFC8628</a>]</span> or when device grants are inappropriate.<a href="#section-4.6-3" class="pilcrow">¶</a></p>
+<p id="section-4.6-4">As long as situations like this exist, they can be marginally improved by:<a href="#section-4.6-4" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-4.6-5">
+<li id="section-4.6-5.1">
+            <p id="section-4.6-5.1.1">The third-party service is able to use a discovery mechanism to see if it
 can use API keys, duplication, and rotation features.  In particular,
-note that anonymous access to discovery endpoints would be useful.<a href="#section-4.5-5.1.1" class="pilcrow">¶</a></p>
+note that anonymous access to discovery endpoints would be useful.<a href="#section-4.6-5.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-4.5-5.2">
-            <p id="section-4.5-5.2.1">An interoperable mechanism to duplicate keys, so that the third-party service
+          <li id="section-4.6-5.2">
+            <p id="section-4.6-5.2.1">An interoperable mechanism to duplicate keys, so that the third-party service
 can use its own key.  Consider whether third-party service can use an initially
-provided key to make its own duplicate and scrub the original from its memory.<a href="#section-4.5-5.2.1" class="pilcrow">¶</a></p>
+provided key to make its own duplicate and scrub the original from its memory.<a href="#section-4.6-5.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-4.5-5.3">
-            <p id="section-4.5-5.3.1">An interoperable mechanism to rotate keys, usable by the third-party service.<a href="#section-4.5-5.3.1" class="pilcrow">¶</a></p>
+          <li id="section-4.6-5.3">
+            <p id="section-4.6-5.3.1">An interoperable mechanism to rotate keys, usable by the third-party service.<a href="#section-4.6-5.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-4.5-5.4">
-            <p id="section-4.5-5.4.1">Key management features, so that the direct customer of the API service can see
-how its duplicated keys are used.<a href="#section-4.5-5.4.1" class="pilcrow">¶</a></p>
+          <li id="section-4.6-5.4">
+            <p id="section-4.6-5.4.1">Key management features, so that the direct customer of the API service can see
+how its duplicated keys are used.<a href="#section-4.6-5.4.1" class="pilcrow">¶</a></p>
 </li>
         </ol>
-<p id="section-4.5-6">Success for the API account holder means that third-party services are able to operate with API key
+<p id="section-4.6-6">Success for the API account holder means that third-party services are able to operate with API key
 access with less risk to the API account holder.  Any breach in the third-party service
 will have less scope for damage if key duplication is used well.  Key rotation also
-reduces the scope for damage.<a href="#section-4.5-6" class="pilcrow">¶</a></p>
-<p id="section-4.5-7">Success for the third-party service is also meaningful.  The third-party service's
+reduces the scope for damage.<a href="#section-4.6-6" class="pilcrow">¶</a></p>
+<p id="section-4.6-7">Success for the third-party service is also meaningful.  The third-party service's
 reputation and the ability for its customers to trust it with API keys depend on
 features that increase automation, reduce support costs, and reduce risk.  In particular,
 key duplication is critical.  Without duplication, when the API client organization
 is following up on an API key leak and revoking keys, the third-party service may
 be forgotten and its service start to fail without notice, requiring customer
-notifications and customer support.<a href="#section-4.5-7" class="pilcrow">¶</a></p>
+notifications and customer support.<a href="#section-4.6-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="the-legacy-server-situation">
-<section id="section-4.6">
+<section id="section-4.7">
         <h3 id="name-the-legacy-server-situation">
-<a href="#section-4.6" class="section-number selfRef">4.6. </a><a href="#name-the-legacy-server-situation" class="section-name selfRef">The Legacy Server Situation</a>
+<a href="#section-4.7" class="section-number selfRef">4.7. </a><a href="#name-the-legacy-server-situation" class="section-name selfRef">The Legacy Server Situation</a>
         </h3>
-<p id="section-4.6-1">TODO The service doesn't want to touch the legacy server code... standing up an in-house
-intermediary/proxy should be possible<a href="#section-4.6-1" class="pilcrow">¶</a></p>
-<p id="section-4.6-2">should also be possible to provide libraries or proxies that do this in a broadly
-interoperable fashion<a href="#section-4.6-2" class="pilcrow">¶</a></p>
+<p id="section-4.7-1">TODO The service doesn't want to touch the legacy server code... standing up an in-house
+intermediary/proxy should be possible<a href="#section-4.7-1" class="pilcrow">¶</a></p>
+<p id="section-4.7-2">should also be possible to provide libraries or proxies that do this in a broadly
+interoperable fashion<a href="#section-4.7-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="the-compliance-crush">
-<section id="section-4.7">
+<section id="section-4.8">
         <h3 id="name-the-compliance-crush">
-<a href="#section-4.7" class="section-number selfRef">4.7. </a><a href="#name-the-compliance-crush" class="section-name selfRef">The Compliance Crush</a>
+<a href="#section-4.8" class="section-number selfRef">4.8. </a><a href="#name-the-compliance-crush" class="section-name selfRef">The Compliance Crush</a>
         </h3>
-<p id="section-4.7-1">This client pattern shows up when a user of APIs, e.g. sending sensitive
+<p id="section-4.8-1">This client pattern shows up when a user of APIs, e.g. sending sensitive
 messages with a messaging API and sensitive documents to a PDF converter service,
 decides to get a security certification to land an important contract or client
 (this is <em>always</em> a rush).
@@ -1906,59 +1906,59 @@ asymmetric secrets where possible, the company now has to discover which of the
 dozen or more services they use support something better than API keys and migrate
 their own code.  When forced to use API keys, compliance criteria may require the
 company to rotate static keys on a schedule.  Finally, the compliance criteria
-may require "no shared credentials" which API keys often are.<a href="#section-4.7-1" class="pilcrow">¶</a></p>
-<p id="section-4.7-2">During the compliance audit, companies may need to find out where all their
+may require "no shared credentials" which API keys often are.<a href="#section-4.8-1" class="pilcrow">¶</a></p>
+<p id="section-4.8-2">During the compliance audit, companies may need to find out where all their
 API keys are used and how old they are.  The company may need to show evidence
 of following available secure practices.  For ongoing work to maintain compliance,
 the company may need to schedule time and assign a person to monthly manually visit different API
 sites, issue new keys, copy them into different vaults and secret stores, and
-then deactivate the old keys.<a href="#section-4.7-2" class="pilcrow">¶</a></p>
-<p id="section-4.7-3">The features that would help:<a href="#section-4.7-3" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="normal type-1" id="section-4.7-4">
-<li id="section-4.7-4.1">
-            <p id="section-4.7-4.1.1">An interoperable discovery mechanism to find out if something better than
-API keys is available, supported on as many API services as possible<a href="#section-4.7-4.1.1" class="pilcrow">¶</a></p>
+then deactivate the old keys.<a href="#section-4.8-2" class="pilcrow">¶</a></p>
+<p id="section-4.8-3">The features that would help:<a href="#section-4.8-3" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-4.8-4">
+<li id="section-4.8-4.1">
+            <p id="section-4.8-4.1.1">An interoperable discovery mechanism to find out if something better than
+API keys is available, supported on as many API services as possible<a href="#section-4.8-4.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-4.7-4.2">
-            <p id="section-4.7-4.2.1">An interoperable protocol to acquire a new key and retire an old one, for
-any service this client uses that only supports API keys<a href="#section-4.7-4.2.1" class="pilcrow">¶</a></p>
+          <li id="section-4.8-4.2">
+            <p id="section-4.8-4.2.1">An interoperable protocol to acquire a new key and retire an old one, for
+any service this client uses that only supports API keys<a href="#section-4.8-4.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-4.7-4.3">
-            <p id="section-4.7-4.3.1">An interoperable protocol to delegate API access rather than
+          <li id="section-4.8-4.3">
+            <p id="section-4.8-4.3.1">An interoperable protocol to delegate API access rather than
 share an API key across multiple services, on any service this client uses
-that only supports API keys<a href="#section-4.7-4.3.1" class="pilcrow">¶</a></p>
+that only supports API keys<a href="#section-4.8-4.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-4.7-4.4">
-            <p id="section-4.7-4.4.1">An interoperable protocol to show what API keys are issued to the client
+          <li id="section-4.8-4.4">
+            <p id="section-4.8-4.4.1">An interoperable protocol to show what API keys are issued to the client
 and when the key was issued, on any service this client uses that only
-supports API keys.  Even better would be seeing when each key was last used.<a href="#section-4.7-4.4.1" class="pilcrow">¶</a></p>
+supports API keys.  Even better would be seeing when each key was last used.<a href="#section-4.8-4.4.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-4.7-4.5">
-            <p id="section-4.7-4.5.1">Interoperable bootstrapping protocols to bootstrap from API keys to
+          <li id="section-4.8-4.5">
+            <p id="section-4.8-4.5.1">Interoperable bootstrapping protocols to bootstrap from API keys to
 credentials or asymmetric keys, on any service that this client uses that
-supports those approaches<a href="#section-4.7-4.5.1" class="pilcrow">¶</a></p>
+supports those approaches<a href="#section-4.8-4.5.1" class="pilcrow">¶</a></p>
 </li>
         </ol>
-<p id="section-4.7-5">What success would look like:<a href="#section-4.7-5" class="pilcrow">¶</a></p>
-<p id="section-4.7-6">The client's compliance work becomes easier with every API they use that
+<p id="section-4.8-5">What success would look like:<a href="#section-4.8-5" class="pilcrow">¶</a></p>
+<p id="section-4.8-6">The client's compliance work becomes easier with every API they use that
 supports automatic key rotation and key administration.  Even just one API
 with automatic key rotation means that compliance audits can be shown the
 successful operation of a key rotation script and nobody needs to do that
-manual rotation every month.<a href="#section-4.7-6" class="pilcrow">¶</a></p>
-<p id="section-4.7-7">With each additional key management feature on each additional API that this organization uses,
+manual rotation every month.<a href="#section-4.8-6" class="pilcrow">¶</a></p>
+<p id="section-4.8-7">With each additional key management feature on each additional API that this organization uses,
 compliance gets easier and more robust.  The client can write its own
 scripts to rotate keys monthly, and use AI agents to bootstrap to certificates
-and/or OAuth where available.<a href="#section-4.7-7" class="pilcrow">¶</a></p>
-<p id="section-4.7-8">With enough adoption, success would mean the availability of off-the-shelf
+and/or OAuth where available.<a href="#section-4.8-7" class="pilcrow">¶</a></p>
+<p id="section-4.8-8">With enough adoption, success would mean the availability of off-the-shelf
 software that scans for best available approach and recency of rotation.
 The compliance auditors may also be able
 to run scripts -- either scripts that confirm what approaches are available
 to the client, or scripts that produce an output that is used to demonstrate
 compliance with criteria requiring rotation or non-shared credentials.  In the
 ideal situation, compliance would be both achievable and demonstrable through
-automated mechanisms.<a href="#section-4.7-8" class="pilcrow">¶</a></p>
-<p id="section-4.7-9">Note that being able to rotate OAuth client secrets ALSO would work well here,
-as OAuth client secrets may also be shared credentials.<a href="#section-4.7-9" class="pilcrow">¶</a></p>
+automated mechanisms.<a href="#section-4.8-8" class="pilcrow">¶</a></p>
+<p id="section-4.8-9">Note that being able to rotate OAuth client secrets ALSO would work well here,
+as OAuth client secrets may also be shared credentials.<a href="#section-4.8-9" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1998,23 +1998,23 @@ security step by step without as much coordination.<a href="#section-5.1-1" clas
 <section id="section-5.2">
         <h3 id="name-harm-reduction-requirements">
 <a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-harm-reduction-requirements" class="section-name selfRef">Harm Reduction Requirements</a>
-      </h3>
-</section>
-</div>
-<div id="interoperable-api-key-rotation">
-<section id="section-5.3">
-        <h3 id="name-interoperable-api-key-rotat">
-<a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-interoperable-api-key-rotat" class="section-name selfRef">Interoperable API Key Rotation</a>
         </h3>
-<p id="section-5.3-1">TODO Reference the patterns that need this<a href="#section-5.3-1" class="pilcrow">¶</a></p>
+<div id="interoperable-api-key-rotation">
+<section id="section-5.2.1">
+          <h4 id="name-interoperable-api-key-rotat">
+<a href="#section-5.2.1" class="section-number selfRef">5.2.1. </a><a href="#name-interoperable-api-key-rotat" class="section-name selfRef">Interoperable API Key Rotation</a>
+          </h4>
+<p id="section-5.2.1-1">TODO Reference the patterns that need this<a href="#section-5.2.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="key-duplication">
-<section id="section-5.4">
-        <h3 id="name-key-duplication">
-<a href="#section-5.4" class="section-number selfRef">5.4. </a><a href="#name-key-duplication" class="section-name selfRef">Key Duplication</a>
-        </h3>
-<p id="section-5.4-1">TODO reference the patterns that need this<a href="#section-5.4-1" class="pilcrow">¶</a></p>
+<section id="section-5.2.2">
+          <h4 id="name-key-duplication">
+<a href="#section-5.2.2" class="section-number selfRef">5.2.2. </a><a href="#name-key-duplication" class="section-name selfRef">Key Duplication</a>
+          </h4>
+<p id="section-5.2.2-1">TODO reference the patterns that need this<a href="#section-5.2.2-1" class="pilcrow">¶</a></p>
+</section>
+</div>
 </section>
 </div>
 </section>

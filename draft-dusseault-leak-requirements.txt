@@ -103,11 +103,11 @@ Table of Contents
      4.2.  The Minnows and Whales
        4.2.1.  The Harm-Reduction View
      4.3.  The Flood Drill
-       4.3.1.  The Credential Broker
-     4.4.  The Secret (Key) Agent
-     4.5.  The External Service
-     4.6.  The Legacy Server Situation
-     4.7.  The Compliance Crush
+     4.4.  The Credential Broker
+     4.5.  The Secret (Key) Agent
+     4.6.  The External Service
+     4.7.  The Legacy Server Situation
+     4.8.  The Compliance Crush
    5.  Collected Requirements
      5.1.  Incremental Deployment Requirements
        5.1.1.  Interoperable Discovery of API Key and Alternate
@@ -115,8 +115,8 @@ Table of Contents
        5.1.2.  Interoperable Bootstrapping from API Key to Better
                Mechanism
      5.2.  Harm Reduction Requirements
-     5.3.  Interoperable API Key Rotation
-     5.4.  Key Duplication
+       5.2.1.  Interoperable API Key Rotation
+       5.2.2.  Key Duplication
    6.  Security Considerations
      6.1.  Attacker Rotation of Keys
      6.2.  Usability of key rotation
@@ -577,7 +577,7 @@ Table of Contents
    least if OAuth/DPop or mTLS were used with those requests no API keys
    need to be rotated as a result.
 
-4.3.1.  The Credential Broker
+4.4.  The Credential Broker
 
    Credential-injecting egress proxies, a.k.a. client-side credential
    brokers, may be used to protect client software and AI agents from
@@ -652,7 +652,7 @@ Table of Contents
    will be able to support more APIs and more automation for operators
    of their proxies.
 
-4.4.  The Secret (Key) Agent
+4.5.  The Secret (Key) Agent
 
    AI agents have been mentioned above: credential brokers are already
    used to protect AI agents from API key leaks and/or from overuse of
@@ -687,7 +687,7 @@ Table of Contents
    AI tool or agent, the harness can replace that key with a new one
    that the AI tool has never seen.
 
-4.5.  The External Service
+4.6.  The External Service
 
    A client of an API service is offered a companion service product: an
    automation platform, a CRM integration, a business intelligence or
@@ -745,7 +745,7 @@ Table of Contents
    service may be forgotten and its service start to fail without
    notice, requiring customer notifications and customer support.
 
-4.6.  The Legacy Server Situation
+4.7.  The Legacy Server Situation
 
    TODO The service doesn't want to touch the legacy server code...
    standing up an in-house intermediary/proxy should be possible
@@ -753,7 +753,7 @@ Table of Contents
    should also be possible to provide libraries or proxies that do this
    in a broadly interoperable fashion
 
-4.7.  The Compliance Crush
+4.8.  The Compliance Crush
 
    This client pattern shows up when a user of APIs, e.g. sending
    sensitive messages with a messaging API and sensitive documents to a
@@ -844,11 +844,11 @@ Table of Contents
 
 5.2.  Harm Reduction Requirements
 
-5.3.  Interoperable API Key Rotation
+5.2.1.  Interoperable API Key Rotation
 
    TODO Reference the patterns that need this
 
-5.4.  Key Duplication
+5.2.2.  Key Duplication
 
    TODO reference the patterns that need this
 
