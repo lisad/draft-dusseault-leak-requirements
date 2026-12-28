@@ -500,7 +500,7 @@ request log with unredacted request headers may have privacy consequences,
 but at least if OAuth/DPop or mTLS were used with those requests no API keys
 need to be rotated as a result.
 
-### The Credential Broker
+## The Credential Broker
 
 Credential-injecting egress proxies, a.k.a. client-side credential brokers,
 may be used to protect client software and AI agents from leaking their API keys.
@@ -739,11 +739,11 @@ Explain both the OAuth bootstrap requirements and the mTLS bootstrap requirement
 
 ## Harm Reduction Requirements
 
-## Interoperable API Key Rotation
+### Interoperable API Key Rotation
 
 TODO Reference the patterns that need this
 
-## Key Duplication
+### Key Duplication
 
 TODO reference the patterns that need this
 
